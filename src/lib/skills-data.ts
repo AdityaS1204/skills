@@ -882,6 +882,38 @@ export const SKILLS: Skill[] = [
       "repo:read"
     ]
   },
+{
+  slug: "ux-principles",
+  name: "UX Principles",
+  category: "UI/UX",
+  repo: "AdityaS1204/skills-github",
+  repoUrl: "https://github.com/AdityaS1204/skills-github",
+  skillPath: "skills/ux-principles/SKILL.md",
+  image: "https://github.com/AdityaS1204.png?size=160",
+  description: "58 UX and animation principles with concrete timings, easings, sizes and thresholds, for building or reviewing any interface. Flags where a design breaks them.",
+  version: "v1.0.0",
+  tags: ["ux", "ui", "animation", "motion", "interaction-design", "design-review", "ui-ux"],
+  verified: true,
+  author: {
+    name: "Aditya Singh",
+    handle: "AdityaS1204",
+    avatar: "https://github.com/AdityaS1204.png?size=160",
+  },
+  installCommand: "npx skills add https://github.com/AdityaS1204/skills-github --skill ux-principles",
+  downloads: "0",
+  stars: "0",
+  license: "MIT",
+  lastUpdated: "Today",
+  overview: "58 numbered UX and animation principles, from squash and stretch to aesthetic-usability, covering layout and grouping, choices and forms, touch and pointer, waiting and feedback, moving between screens, motion craft and finishing, each with the numbers to apply directly.",
+  features: [
+    "58 principles with exact timings, easings, sizes and thresholds",
+    "Layout, forms, touch, waiting and feedback, transitions, motion craft, finishing",
+    "Quick checks to run before shipping a screen",
+    "Review mode that names the principle a problem breaks and the fix",
+  ],
+  permissions: ["repo:read"],
+  otherFiles: [],
+},
 ];
 
 export function getSkillBySlug(slug: string): Skill | undefined {
