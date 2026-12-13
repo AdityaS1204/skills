@@ -188,9 +188,19 @@ async function fetchSkillFromGithub(
 
       if (treeRes.ok) {
         const treeData = (await treeRes.json()) as { tree?: Array<{ path: string; type: string }> };
-        const found = treeData.tree?.find(
-          (item) => item.type === "blob" && /(?:^|\/)SKILL\.md$/i.test(item.path)
+        // Never fall back to the repo's template or to another skill's file:
+        // prefer the folder named after this slug.
+        const skillFiles = (treeData.tree ?? []).filter(
+          (item) =>
+            item.type === "blob" &&
+            /(?:^|\/)SKILL\.md$/i.test(item.path) &&
+            !/(?:^|\/)_?template\//i.test(item.path)
         );
+        const slugFolder = `/${slug.toLowerCase()}/`;
+        const found =
+          skillFiles.find((item) => item.path === `skills/${slug}/SKILL.md`) ??
+          skillFiles.find((item) => item.path.toLowerCase().includes(slugFolder)) ??
+          skillFiles[0];
 
         if (found) {
           const rawUrl = `https://raw.githubusercontent.com/${repo}/${branch}/${found.path}`;
@@ -292,7 +302,16 @@ export async function getSkillWithMarkdown(slug: string): Promise<CachedSkill | 
         .eq("slug", slug)
         .single();
 
-      if (!error && data) {
+      // Only trust a cached row that came from the file this entry points at.
+      // A row cached while that file was missing (the GitHub fetch had fallen
+      // back to another SKILL.md) would otherwise be served forever.
+      const cachedPath = data?.source_url?.includes("/blob/")
+        ? data.source_url.split("/blob/")[1].split("/").slice(1).join("/")
+        : undefined;
+      const cacheMatchesSkillPath =
+        !localSkill?.skillPath || !cachedPath || cachedPath === localSkill.skillPath;
+
+      if (!error && data && cacheMatchesSkillPath) {
         return {
           slug: data.slug,
           name: data.name,
